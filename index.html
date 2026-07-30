@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Schedule - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="gradient-bg flex items-center justify-center min-h-screen relative overflow-hidden text-white">
+
+    <!-- Particles -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" id="particles"></div>
+
+    <div class="glass-card rounded-2xl w-full max-w-md p-8 relative z-10 mx-4 fade-in">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-300 mb-4 ring-1 ring-emerald-500/50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight" id="form-title">Welcome Back</h1>
+            <p class="text-emerald-100/70 mt-2 text-sm" id="form-subtitle">Sign in to manage your study schedule</p>
+        </div>
+
+        <form id="auth-form" class="space-y-5">
+            <!-- Email -->
+            <div>
+                <label class="block text-sm font-medium text-emerald-100/90 mb-1" for="email">Email Address</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-emerald-100/50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                        </svg>
+                    </div>
+                    <input type="email" id="email" required class="input-glass w-full pl-10 pr-4 py-2.5 rounded-lg text-sm transition-all" placeholder="you@example.com">
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div id="password-container">
+                <div class="flex justify-between mb-1 items-center">
+                    <label class="block text-sm font-medium text-emerald-100/90" for="password">Password</label>
+                    <button type="button" id="forgot-link" class="text-xs text-emerald-300 hover:text-emerald-200 transition-colors">Forgot password?</button>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-emerald-100/50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <input type="password" id="password" required class="input-glass w-full pl-10 pr-4 py-2.5 rounded-lg text-sm transition-all" placeholder="••••••••">
+                </div>
+            </div>
+
+            <!-- Confirm Password (hidden by default) -->
+            <div id="confirm-password-container" class="hidden">
+                <label class="block text-sm font-medium text-emerald-100/90 mb-1" for="confirm-password">Confirm Password</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-emerald-100/50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <input type="password" id="confirm-password" class="input-glass w-full pl-10 pr-4 py-2.5 rounded-lg text-sm transition-all" placeholder="••••••••">
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submit-btn" class="btn-primary w-full py-2.5 rounded-lg font-medium text-white shadow-lg flex items-center justify-center gap-2">
+                <span id="btn-text">Sign In</span>
+                <div id="btn-spinner" class="spinner hidden"></div>
+            </button>
+        </form>
+
+        <!-- Toggle Mode -->
+        <div class="mt-6 text-center text-sm text-emerald-100/70" id="toggle-container">
+            <span id="toggle-text">Don't have an account?</span>
+            <button type="button" id="toggle-mode" class="text-emerald-300 font-medium hover:text-emerald-200 transition-colors ml-1">Sign Up</button>
+        </div>
+        
+        <!-- Back to Login (Forgot Password Mode) -->
+        <div class="mt-6 text-center text-sm hidden" id="back-to-login-container">
+            <button type="button" id="back-to-login" class="text-emerald-300 font-medium hover:text-emerald-200 transition-colors flex items-center justify-center gap-1 mx-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                </svg>
+                Back to Login
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <svg id="toast-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"></svg>
+        <span id="toast-message">Message goes here</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/firebase@11.6.0/firebase-app-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/firebase@11.6.0/firebase-auth-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/firebase@11.6.0/firebase-firestore-compat.js"></script>
+    <script type="module">
+        import { signIn, signUp, resetPassword, onAuthChange } from './js/auth.js';
+
+        // Add particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 6 + 2;
+            p.style.width = `${size}px`;
+            p.style.height = `${size}px`;
+            p.style.left = `${Math.random() * 100}%`;
+            p.style.top = `${Math.random() * 100}%`;
+            p.style.animationDelay = `${Math.random() * 5}s`;
+            p.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            particlesContainer.appendChild(p);
+        }
+
+        // State
+        let currentMode = 'login'; // login, signup, forgot
+
+        // DOM Elements
+        const form = document.getElementById('auth-form');
+        const title = document.getElementById('form-title');
+        const subtitle = document.getElementById('form-subtitle');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirm-password');
+        const passwordContainer = document.getElementById('password-container');
+        const confirmPasswordContainer = document.getElementById('confirm-password-container');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnSpinner = document.getElementById('btn-spinner');
+        const toggleContainer = document.getElementById('toggle-container');
+        const toggleText = document.getElementById('toggle-text');
+        const toggleBtn = document.getElementById('toggle-mode');
+        const forgotLink = document.getElementById('forgot-link');
+        const backToLoginContainer = document.getElementById('back-to-login-container');
+        const backToLoginBtn = document.getElementById('back-to-login');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        const toastIcon = document.getElementById('toast-icon');
+
+        let toastTimeout;
+
+        // Map Firebase error codes
+        function getErrorMessage(error) {
+            const code = error.code || error.message;
+            if (code.includes('auth/email-already-in-use')) return 'This email is already registered. Try logging in.';
+            if (code.includes('auth/wrong-password') || code.includes('auth/invalid-credential')) return 'Incorrect email or password.';
+            if (code.includes('auth/user-not-found')) return 'No account found with this email.';
+            if (code.includes('auth/weak-password')) return 'Password must be at least 6 characters.';
+            if (code.includes('auth/invalid-email')) return 'Please enter a valid email address.';
+            if (code.includes('auth/too-many-requests')) return 'Too many attempts. Please try again later.';
+            return 'An error occurred. Please try again.';
+        }
+
+        function showToast(message, type = 'error') {
+            clearTimeout(toastTimeout);
+            toastMessage.textContent = message;
+            toast.className = `toast show ${type}`;
+            
+            if (type === 'error') {
+                toastIcon.innerHTML = '<path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />';
+            } else {
+                toastIcon.innerHTML = '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />';
+            }
+
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        function setLoading(isLoading) {
+            submitBtn.disabled = isLoading;
+            if (isLoading) {
+                btnText.classList.add('opacity-0');
+                btnSpinner.classList.remove('hidden');
+            } else {
+                btnText.classList.remove('opacity-0');
+                btnSpinner.classList.add('hidden');
+            }
+        }
+
+        function updateUI() {
+            // Reset fields
+            passwordInput.required = true;
+            confirmPasswordInput.required = false;
+
+            if (currentMode === 'login') {
+                title.textContent = 'Welcome Back';
+                subtitle.textContent = 'Sign in to manage your study schedule';
+                passwordContainer.classList.remove('hidden');
+                confirmPasswordContainer.classList.add('hidden');
+                btnText.textContent = 'Sign In';
+                toggleContainer.classList.remove('hidden');
+                toggleText.textContent = "Don't have an account?";
+                toggleBtn.textContent = 'Sign Up';
+                forgotLink.classList.remove('hidden');
+                backToLoginContainer.classList.add('hidden');
+            } else if (currentMode === 'signup') {
+                title.textContent = 'Create Account';
+                subtitle.textContent = 'Start organizing your study schedule today';
+                passwordContainer.classList.remove('hidden');
+                confirmPasswordContainer.classList.remove('hidden');
+                confirmPasswordInput.required = true;
+                btnText.textContent = 'Create Account';
+                toggleContainer.classList.remove('hidden');
+                toggleText.textContent = 'Already have an account?';
+                toggleBtn.textContent = 'Log In';
+                forgotLink.classList.add('hidden');
+                backToLoginContainer.classList.add('hidden');
+            } else if (currentMode === 'forgot') {
+                title.textContent = 'Reset Password';
+                subtitle.textContent = "Enter your email and we'll send a reset link";
+                passwordContainer.classList.add('hidden');
+                passwordInput.required = false;
+                confirmPasswordContainer.classList.add('hidden');
+                btnText.textContent = 'Send Reset Link';
+                toggleContainer.classList.add('hidden');
+                backToLoginContainer.classList.remove('hidden');
+            }
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            currentMode = currentMode === 'login' ? 'signup' : 'login';
+            updateUI();
+        });
+
+        forgotLink.addEventListener('click', () => {
+            currentMode = 'forgot';
+            updateUI();
+        });
+
+        backToLoginBtn.addEventListener('click', () => {
+            currentMode = 'login';
+            updateUI();
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            
+            if (currentMode === 'signup') {
+                const confirmPassword = confirmPasswordInput.value;
+                if (password !== confirmPassword) {
+                    showToast('Passwords do not match');
+                    return;
+                }
+            }
+
+            setLoading(true);
+
+            try {
+                if (currentMode === 'login') {
+                    await signIn(email, password);
+                    window.location.href = 'app.html';
+                } else if (currentMode === 'signup') {
+                    await signUp(email, password);
+                    window.location.href = 'app.html';
+                } else if (currentMode === 'forgot') {
+                    await resetPassword(email);
+                    showToast('Password reset link sent to your email', 'success');
+                    currentMode = 'login';
+                    updateUI();
+                }
+            } catch (error) {
+                console.error(error);
+                showToast(getErrorMessage(error));
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // Check auth status on load
+        onAuthChange((user) => {
+            if (user) {
+                window.location.href = 'app.html';
+            }
+        });
+    </script>
+</body>
+</html>
